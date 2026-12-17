@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dojobarretosite.goatcounter.com; media-src 'self'; connect-src https://dojobarretosite.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-dP+2/1qpGxj5oGiGQAL4XjcS0rfqH0RN/SiBoxn6VCY=' 'sha256-ZgBqeGd9Sw/5z3DaaV60iQQtmOZ1PvMkC4dD0P8Wkdo='; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dojobarretosite.goatcounter.com; media-src 'self'; connect-src https://dojobarretosite.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-QhnELOscJrCnmP12ldBWPqfqSqX792A1v9PJilxMQXs=' 'sha256-ZgBqeGd9Sw/5z3DaaV60iQQtmOZ1PvMkC4dD0P8Wkdo='; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="antiFrame">html{display:none!important}</style>
 <script>if (window.self === window.top) { document.getElementById("antiFrame").remove(); } else { window.top.location = window.self.location.href; }</script>
@@ -94,6 +94,40 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 .hero .in{position:relative;padding:0 16px}
 .hero h1{font-size:clamp(2.8rem,10vw,7.5rem);letter-spacing:.18em;font-weight:700}
 .hero h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== RANKING (conquista da Andressa) ===== */
+#ranking{background:radial-gradient(ellipse at 80% 0%,rgba(201,165,133,.10),transparent 60%),var(--bg)}
+.rk-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,70px);align-items:center}
+.rk-arte .zoom{overflow:hidden;border:1px solid rgba(201,165,133,.35);box-shadow:0 24px 60px rgba(0,0,0,.5);aspect-ratio:1080/1350}
+.rk-arte .media{width:100%;height:100%;object-fit:cover;filter:none;transition:transform .6s}
+.rk-arte figcaption{margin-top:10px;color:var(--muted);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.rk-txt h2{margin-bottom:14px}
+.rk-selo{position:relative;margin:26px 0 24px;padding:20px 22px 18px 24px;border:1px solid rgba(201,165,133,.55);background:linear-gradient(120deg,rgba(201,165,133,.16),rgba(201,165,133,.04) 60%)}
+.rk-selo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--g4),var(--g2))}
+.rk-selo strong{display:block;font-family:var(--head);font-weight:600;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(105deg,var(--g2),var(--g4) 45%,var(--g3) 70%,var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.rk-selo span{display:block;margin-top:6px;font-family:var(--head);font-size:clamp(1rem,2.2vw,1.2rem);letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.rk-selo small{display:block;margin-top:6px;color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.rk-cat{font-family:var(--head);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.rk-top{list-style:none;padding:0;border-top:1px solid var(--line);margin-bottom:14px}
+.rk-top li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+.rk-top b{font-family:var(--head);font-weight:400;font-size:1.25rem;color:var(--fg)}
+.rk-top em{font-style:normal;font-size:.9rem}
+.rk-top li.eu{background:linear-gradient(105deg,var(--g2),var(--g4) 50%,var(--g3));color:#1b130d;font-weight:600;margin:0 -6px;padding:15px 16px;box-shadow:0 10px 30px rgba(201,165,133,.18)}
+.rk-top li.eu b,.rk-top li.eu em{color:#1b130d}
+.rk-data{color:var(--muted);font-size:.82rem;margin-bottom:24px}
+.rk-data time{color:var(--fg)}
+@media (max-width:860px){.rk-grid{grid-template-columns:1fr}.rk-arte{max-width:460px;width:100%;margin:0 auto}}
+/* janela do ranking */
+.bv-box.rk-pop{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;padding:0;text-align:left;max-height:calc(100svh - 48px);overflow:auto}
+.rk-pop .rk-img{background:#0a0a0a;display:grid;place-items:center}
+.rk-pop .rk-img img{display:block;width:100%;height:auto;aspect-ratio:1080/1350;object-fit:contain}
+.rk-pop #rkOk{background:transparent;color:var(--fg)}
+.rk-pop .rk-corpo{padding:clamp(26px,4vw,42px) clamp(22px,4vw,38px);display:flex;flex-direction:column;justify-content:center}
+.rk-pop h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:6px 0 12px}
+.rk-pop .rk-selo{margin:18px 0 6px}
+.rk-pop .acts{justify-content:flex-start;margin-top:24px}
+.rk-pop .bv-x{z-index:1;background:rgba(10,10,10,.6)}
+@media (max-width:700px){.bv-box.rk-pop{grid-template-columns:1fr}.rk-pop .rk-img img{width:auto;max-width:100%;height:34svh}.rk-pop .rk-corpo{padding:22px 20px 24px}.rk-pop h2{font-size:1.5rem}.rk-pop .rk-selo{margin:14px 0 4px;padding:14px 16px}.rk-pop .acts{margin-top:18px}}
 
 /* ===== LOGO DOURADA — nascer do sol atrás do telhado ===== */
 .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -503,7 +537,7 @@ const CONFIG = {
   },
 
   // Liga/desliga seções inteiras
-  secoes: { sobre:true, programas:true, professores:true, origens:true, competicao:true, horarios:true, planos:true, loja:false, cta:true, contato:true },
+  secoes: { sobre:true, programas:true, professores:true, ranking:true, origens:true, competicao:true, horarios:true, planos:true, loja:false, cta:true, contato:true },
 
   sobre: {
     foto: "img/sobre.jpg",
@@ -582,7 +616,7 @@ const CONFIG = {
     titulo: "Registros de Momentos",
     texto: "Momentos marcantes da equipe em imagens.",
     fotos: [
-      { src: "img/comp29.jpg", w: 1500, h: 1000, alt: "Foto oficial da equipe Dojo Barreto reunida no gramado, de quimono" },
+      { src: "img/comp29.jpg", w: 1350, h: 900, alt: "Foto oficial da equipe Dojo Barreto reunida no gramado, de quimono" },
       { src: "img/comp5.jpg", w: 1280, h: 854, alt: "Andressa Guirau no palco do Mundial IBJJF" },
       { src: "img/comp26.jpg", w: 733, h: 1100, alt: "Andressa Guirau recebendo a faixa-preta das mãos de um mestre faixa-vermelha" },
       { src: "img/comp1.jpg", w: 1280, h: 854, alt: "Andressa Guirau em luta de competição" },
@@ -705,6 +739,30 @@ const CONFIG = {
   // colorido: true = roupa vermelha, renas marrons e Rudolph; false = silhueta preta com contorno dourado.
   natal: { ativo: true, colorido: true },
 
+  // RANKING (protótipo, desligado em secoes.ranking): conquista da Andressa no ranking oficial FloGrappling.
+  // popup: true = mostra a arte numa janela, uma vez por visitante (nessa visita, no lugar da caixa de boas-vindas).
+  // top: [posição, atleta, equipe, destacar]. atualizacao: data da atualização do ranking (dd/mm/aaaa).
+  ranking: {
+    popup: true,
+    kicker: "Ranking oficial FloGrappling",
+    titulo: "Brasília no topo do mundo",
+    texto: "Andressa Guirau, professora do Dojo Barreto, é a 4ª colocada do mundo no ranking oficial da FloGrappling, no peso pluma feminino de kimono (Gi).",
+    selo: "Nº 1 de Brasília",
+    destaque: "Melhor colocação de Brasília entre homens e mulheres",
+    detalhe: "Faixa-preta adulto · Gi e No-Gi",
+    categoria: "Peso pluma feminino · Gi",
+    top: [
+      ["1", "Ashlee Funegra", "AOJ"],
+      ["2", "Mayssa Bastos", "AOJ"],
+      ["3", "Emily Leyva", "Atos"],
+      ["4", "Andressa Guirau", "Barreto", true],
+    ],
+    atualizacao: "15/12/2026",
+    fonte: "https://www.flograppling.com/rankings/10824161-the-official-flograppling-gi-rankings-men-women/56695-light-featherweight-female-gi-jiu-jitsu-ranking",
+    arte: { src: "img/ranking-andressa.jpg", w: 1080, h: 1350, alt: "Arte Top 5 do peso pluma feminino Gi no ranking oficial FloGrappling, com Andressa Guirau em 4º lugar, comemorando com o dedo para o alto, de kimono azul" },
+    credito: "Foto: Fight Frames Media",
+  },
+
   // Caixa de boas-vindas (aparece uma vez por visitante). ativo: false para desligar.
   boasVindas: {
     ativo: true,
@@ -794,6 +852,36 @@ S.natal = () => {
       <circle class="luva" cx="119" cy="52" r="4.4"/>
     </g>
   </svg></div></div>`;
+};
+
+// Ranking: conquista da Andressa (seção + janela)
+const dataISO = d => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ""); return m ? `${m[3]}-${m[2]}-${m[1]}` : ""; };
+const rkTop = R => `<ol class="rk-top">${R.top.map(([pos, nome, equipe, eu]) => `
+      <li${eu ? ' class="eu"' : ""}><b>${esc(pos)}</b><span>${esc(nome)}</span><em>${esc(equipe)}</em></li>`).join("")}
+    </ol>`;
+const rkSelo = R => `<div class="rk-selo"><strong>${esc(R.selo)}</strong><span>${esc(R.destaque)}</span>${R.detalhe ? `<small>${esc(R.detalhe)}</small>` : ""}</div>`;
+S.ranking = () => {
+  const R = C.ranking;
+  return `
+<section id="ranking"><div class="wrap rk-grid">
+  <figure class="rk-arte rv">
+    <button type="button" class="zoom" aria-label="Ampliar a arte do ranking">
+      <img class="media" src="${esc(R.arte.src)}" alt="${esc(R.arte.alt)}" width="${R.arte.w}" height="${R.arte.h}" loading="lazy">
+      <span class="zoom-ico" aria-hidden="true">⤢</span>
+    </button>
+    <figcaption>${esc(R.credito)}</figcaption>
+  </figure>
+  <div class="rk-txt rv">
+    <p class="kicker">${esc(R.kicker)}</p>
+    <h2>${esc(R.titulo)}</h2>
+    <p class="lead">${esc(R.texto)}</p>
+    ${rkSelo(R)}
+    <p class="rk-cat">Top 4 · ${esc(R.categoria)}</p>
+    ${rkTop(R)}
+    <p class="rk-data">Atualizado em <time datetime="${dataISO(R.atualizacao)}">${esc(R.atualizacao)}</time> · Fonte: FloGrappling</p>
+    <a class="btn" href="${esc(safeUrl(R.fonte))}" target="_blank" rel="noopener noreferrer">Ver o ranking completo</a>
+  </div>
+</div></section>`;
 };
 
 S.hero = () => `
@@ -1061,7 +1149,7 @@ S.contato = () => `
   </div>
 </div></section>`;
 
-const NAV = [["sobre","Sobre"],["programas","Turmas"],["professores","Professores"],["horarios","Horários"],["planos","Planos"],["loja","Loja"],["contato","Contato"]];
+const NAV = [["sobre","Sobre"],["programas","Turmas"],["professores","Professores"],["ranking","Ranking"],["horarios","Horários"],["planos","Planos"],["loja","Loja"],["contato","Contato"]];
 
 // Monta a página
 document.getElementById("app").innerHTML = S.hero() +
@@ -1188,10 +1276,59 @@ for (const id of Object.values(CARROSSEIS)) iniciarCarrossel(id);
   addEventListener("resize", close);
 })();
 
+// Janela do ranking: aparece uma vez por visitante (só com a seção ligada)
+const RK_KEY = "dojo-ranking-v1";
+const rankingPopup = (() => {
+  if (!C.secoes.ranking || !C.ranking || !C.ranking.popup) return false;
+  try { return !localStorage.getItem(RK_KEY); } catch (e) { return true; }
+})();
+if (rankingPopup) (() => {
+  const R = C.ranking;
+  const box = document.createElement("div");
+  box.className = "bv";
+  box.innerHTML = `
+    <div class="bv-box rk-pop" role="dialog" aria-modal="true" aria-labelledby="rkTitulo">
+      <button type="button" class="bv-x" aria-label="Fechar">×</button>
+      <div class="rk-img"><img src="${esc(R.arte.src)}" alt="${esc(R.arte.alt)}" width="${R.arte.w}" height="${R.arte.h}"></div>
+      <div class="rk-corpo">
+        <p class="kicker">Conquista · ${esc(R.kicker)}</p>
+        <h2 id="rkTitulo">${esc(R.titulo)}</h2>
+        <p class="t">${esc(R.texto)}</p>
+        ${rkSelo(R)}
+        <div class="acts">
+          <a class="btn solid" href="#ranking" id="rkVer">Ver a conquista</a>
+          <button type="button" class="btn" id="rkOk">Fechar</button>
+        </div>
+      </div>
+    </div>`;
+  const back = document.activeElement;
+  const close = () => {
+    try { localStorage.setItem(RK_KEY, "1"); } catch (e) { /* ignora */ }
+    box.remove(); removeEventListener("keydown", onKey);
+    if (back && back.focus) back.focus();
+  };
+  const onKey = e => {
+    if (e.key === "Escape") close();
+    if (e.key === "Tab") {
+      const f = [...box.querySelectorAll("button, a[href]")], first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+  const show = () => {
+    document.body.appendChild(box);
+    box.querySelector("#rkVer").focus({ preventScroll: true });
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest(".bv-x") || e.target.id === "rkOk" || e.target.id === "rkVer") close(); });
+    addEventListener("keydown", onKey);
+  };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(show, calm ? 300 : 2600);
+})();
+
 // Boas-vindas (site em construção): aparece uma vez por visitante
 (() => {
   const B = C.boasVindas;
-  if (!B || !B.ativo) return;
+  if (!B || !B.ativo || rankingPopup) return;
   const KEY = "dojo-boas-vindas-v1";
   try { if (localStorage.getItem(KEY)) return; } catch (e) { /* sem armazenamento: mostra mesmo assim */ }
   const box = document.createElement("div");
