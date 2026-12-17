@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dojobarretosite.goatcounter.com; media-src 'self'; connect-src https://dojobarretosite.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-UYRMW/nf44AN0HTx+AiYoTh8ClvBTHh1eLd1ZA2q1e8=' 'sha256-ZgBqeGd9Sw/5z3DaaV60iQQtmOZ1PvMkC4dD0P8Wkdo='; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dojobarretosite.goatcounter.com; media-src 'self'; connect-src https://dojobarretosite.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-kcz1VvXFR45qQSavamlCUESU1H3p1ecTVNWubz5G3Js=' 'sha256-ZgBqeGd9Sw/5z3DaaV60iQQtmOZ1PvMkC4dD0P8Wkdo='; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="antiFrame">html{display:none!important}</style>
 <script>if (window.self === window.top) { document.getElementById("antiFrame").remove(); } else { window.top.location = window.self.location.href; }</script>
@@ -537,7 +537,7 @@ const CONFIG = {
   },
 
   // Liga/desliga seções inteiras
-  secoes: { sobre:true, programas:true, professores:true, ranking:false, origens:true, competicao:true, horarios:true, planos:true, loja:false, cta:true, contato:true },
+  secoes: { sobre:true, programas:true, professores:true, ranking:true, origens:true, competicao:true, horarios:true, planos:true, loja:false, cta:true, contato:true },
 
   sobre: {
     foto: "img/sobre.jpg",
@@ -740,10 +740,12 @@ const CONFIG = {
   natal: { ativo: true, colorido: true },
 
   // RANKING (protótipo, desligado em secoes.ranking): conquista da Andressa no ranking oficial FloGrappling.
-  // popup: true = mostra a arte numa janela, uma vez por visitante (nessa visita, no lugar da caixa de boas-vindas).
+  // popup: true = mostra a arte numa janela a cada visita até a data popupAte (inclusive); depois some sozinha.
+  // Fechada, não volta na mesma visita. Enquanto aparece, a caixa de boas-vindas fica para depois.
   // top: [posição, atleta, equipe, destacar]. atualizacao: data da atualização do ranking (dd/mm/aaaa).
   ranking: {
     popup: true,
+    popupAte: "24/12/2026",
     kicker: "Ranking oficial FloGrappling",
     titulo: "Brasília no topo do mundo",
     texto: "Andressa Guirau, professora do Dojo Barreto, é a 4ª colocada do mundo no ranking oficial da FloGrappling, no peso pluma feminino de kimono (Gi).",
@@ -1276,11 +1278,14 @@ for (const id of Object.values(CARROSSEIS)) iniciarCarrossel(id);
   addEventListener("resize", close);
 })();
 
-// Janela do ranking: aparece uma vez por visitante (só com a seção ligada)
-const RK_KEY = "dojo-ranking-v1";
+// Janela do ranking: aparece a cada visita até popupAte (só com a seção ligada); fechada, não volta na mesma visita
+const RK_KEY = "dojo-ranking-sessao";
 const rankingPopup = (() => {
-  if (!C.secoes.ranking || !C.ranking || !C.ranking.popup) return false;
-  try { return !localStorage.getItem(RK_KEY); } catch (e) { return true; }
+  const R = C.ranking;
+  if (!C.secoes.ranking || !R || !R.popup) return false;
+  const fim = dataISO(R.popupAte);
+  if (fim && Date.now() > new Date(fim + "T23:59:59").getTime()) return false;
+  try { return !sessionStorage.getItem(RK_KEY); } catch (e) { return true; }
 })();
 if (rankingPopup) (() => {
   const R = C.ranking;
@@ -1303,7 +1308,7 @@ if (rankingPopup) (() => {
     </div>`;
   const back = document.activeElement;
   const close = () => {
-    try { localStorage.setItem(RK_KEY, "1"); } catch (e) { /* ignora */ }
+    try { sessionStorage.setItem(RK_KEY, "1"); } catch (e) { /* ignora */ }
     box.remove(); removeEventListener("keydown", onKey);
     if (back && back.focus) back.focus();
   };
