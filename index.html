@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dojobarretosite.goatcounter.com; media-src 'self'; connect-src https://dojobarretosite.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-Qo3LIm/mP3h4N/xWIZUR0CGnVNLJVAUuoGKulny2508=' 'sha256-ZgBqeGd9Sw/5z3DaaV60iQQtmOZ1PvMkC4dD0P8Wkdo='; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dojobarretosite.goatcounter.com; media-src 'self'; connect-src https://dojobarretosite.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-dP+2/1qpGxj5oGiGQAL4XjcS0rfqH0RN/SiBoxn6VCY=' 'sha256-ZgBqeGd9Sw/5z3DaaV60iQQtmOZ1PvMkC4dD0P8Wkdo='; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="antiFrame">html{display:none!important}</style>
 <script>if (window.self === window.top) { document.getElementById("antiFrame").remove(); } else { window.top.location = window.self.location.href; }</script>
@@ -98,6 +98,33 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 /* ===== LOGO DOURADA — nascer do sol atrás do telhado ===== */
 .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #dust{position:absolute;inset:0;width:100%;height:100%}
+/* ===== Natal: lua + Papai Noel com trenó e renas (CONFIG.natal) ===== */
+.natal{position:absolute;inset:0}
+.natal .lua{position:absolute;top:13%;right:9%;width:clamp(70px,11vw,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff6e6,#f0d6b6 45%,#c9a585 100%);box-shadow:0 0 40px 8px rgba(240,214,182,.28),0 0 120px 30px rgba(201,165,133,.14);opacity:.92}
+.natal .treno{position:absolute;top:10%;left:0;width:clamp(360px,64vw,820px);transform:translate(-100%,0);animation:voo 24s 1.2s linear infinite;filter:drop-shadow(0 0 1.5px #fff1dc) drop-shadow(0 0 2px rgba(240,214,182,.95)) drop-shadow(0 0 12px rgba(201,165,133,.6)) drop-shadow(0 0 34px rgba(201,165,133,.3))}
+.natal.colorido .treno{filter:drop-shadow(0 0 1.2px rgba(255,243,226,.95)) drop-shadow(0 0 10px rgba(240,214,182,.45)) drop-shadow(0 0 30px rgba(201,165,133,.25))}
+.natal .treno svg{position:relative;display:block;width:100%;height:auto;overflow:visible;animation:balanco 1.6s ease-in-out infinite;color:#000}
+.natal .ch,.natal .perna,.natal .olho-t,.natal .roupa-t,.natal .branco-t{fill:none;stroke:currentColor}
+.natal .ch{stroke-width:2}.natal .perna{stroke-width:3.2}
+.natal .ouro{stroke:currentColor}
+.natal .rastro{stroke:none}
+.natal .aura{display:none}
+.natal.colorido .treno svg{color:#000}
+.natal.colorido .roupa{fill:#c8102e}.natal.colorido .roupa-t{stroke:#c8102e}
+.natal.colorido .branco{fill:#fff8ef}.natal.colorido .branco-t{stroke:#fff8ef}
+.natal.colorido .pele{fill:#f4c7a5}.natal.colorido .bochecha{fill:#ec9a8c;opacity:.7}.natal.colorido .nariz{fill:#e7967f}.natal.colorido .olho-t{stroke:#3a2418}
+.natal.colorido .luva{fill:#1d1410}.natal.colorido .saco{fill:#7a5132}.natal.colorido .presente{fill:#1f6b4a}
+.natal.colorido .caixa{fill:#a50d27}.natal.colorido .ouro{stroke:#e8c98f}.natal.colorido .sino{fill:#e8c98f}
+.natal.colorido .rena{fill:#93603a}.natal.colorido .perna{stroke:#6a4226}.natal.colorido .cauda{fill:#f3e6d3}.natal.colorido .ch{stroke:#ecdcc0}
+.natal.colorido .olho{fill:#1d1410}.natal.colorido .focinho{fill:#3a2418}
+.natal.colorido .rudolph{fill:#ff2b2b}.natal.colorido .aura{display:inline;fill:#ff3b30;opacity:.45;animation:pisca 1.4s ease-in-out infinite}
+.natal .pa{transform-box:fill-box;transform-origin:50% 0;animation:galope .55s ease-in-out infinite alternate}
+.natal .pa.b{animation-delay:-.275s}
+@keyframes voo{0%{transform:translate(-100%,6vh) rotate(-3deg)}78%{transform:translate(100vw,-3vh) rotate(-5deg)}78.01%,100%{transform:translate(100vw,-3vh);visibility:hidden}}
+@keyframes balanco{50%{transform:translateY(6px)}}
+@keyframes galope{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes pisca{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.natal .treno,.natal .treno svg,.natal .pa,.natal .aura{animation:none}.natal .treno{transform:none;left:auto;right:3%;top:9%;width:clamp(300px,50vw,620px)}.natal .rastro{display:none}}
 .crest{position:relative;width:min(600px,82vw);aspect-ratio:930/589;margin:0 auto}
 .crest .sun,.crest .rays{position:absolute;left:50%;top:1.4%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%}
 .crest .sun{width:min(1150px,170vw);background:radial-gradient(circle,rgba(244,226,200,.30) 0%,rgba(201,165,133,.16) 14%,rgba(201,165,133,.06) 34%,transparent 60%);animation:sunrise 3.2s cubic-bezier(.2,.7,.2,1) both,breathe 9s 3.2s ease-in-out infinite}
@@ -239,6 +266,77 @@ button.zoom{cursor:zoom-in;position:relative;display:block;width:100%;padding:0;
 .aula .n{font-family:var(--head);text-transform:uppercase;letter-spacing:.15em}
 .aula .p{color:var(--muted);font-size:.9rem}
 .aula .t{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:4px 10px;white-space:nowrap}
+
+/* LOJA: kimono Dojo Barreto colab Future */
+.prod{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;margin-top:44px;align-items:start}
+.prod-galeria{position:sticky;top:110px}
+.prod-foto{display:block;width:100%;aspect-ratio:4/5;max-width:100%;background:#8c8c8c;border:1px solid var(--line);overflow:hidden}
+.prod-foto .media{object-fit:contain;filter:none}
+.prod-legenda{margin-top:10px;font-family:var(--head);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:var(--accent)}
+.prod-miniaturas{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.mini-foto{padding:0;border:1px solid var(--line);background:#8c8c8c;aspect-ratio:1;overflow:hidden;cursor:pointer;transition:border-color .25s}
+.mini-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-foto:nth-child(-n+3) img{object-fit:contain}
+.mini-foto:hover{border-color:rgba(201,165,133,.6)}
+.mini-foto.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.prod-compra{display:flex;flex-direction:column;gap:14px}
+.prod-compra .lead{max-width:none}
+.prod-compra .rot{font-family:var(--head);letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;color:var(--accent);margin-top:10px}
+.prod-preco{position:relative;border:1px solid rgba(201,165,133,.5);padding:26px 24px 22px;text-align:center;margin-top:10px;background:linear-gradient(180deg,rgba(201,165,133,.08),transparent)}
+.prod-preco .desconto{position:absolute;top:-1px;right:-1px;background:var(--accent);color:#1b130d;font-family:var(--head);font-weight:500;letter-spacing:.12em;font-size:.8rem;padding:6px 12px}
+.prod-preco .kicker{margin-bottom:6px}
+.prod-preco .valores{display:flex;justify-content:center;align-items:baseline;gap:18px}
+.prod-preco s{color:#777;font-family:var(--head);font-size:1.4rem}
+.prod-preco strong{font-family:var(--head);font-weight:600;font-size:clamp(3rem,7vw,4.4rem);line-height:1;background:linear-gradient(105deg,var(--g2),var(--g4) 40%,var(--g3) 60%,var(--g2));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:metal 6s ease-in-out infinite alternate}
+.prod-preco .formas{color:var(--muted);font-size:.9rem;margin-top:8px}
+.pagto{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pagto>div{border:1px solid var(--line);padding:16px 16px 14px;background:var(--bg2)}
+.pagto>div:first-child{border-color:rgba(201,165,133,.45)}
+.pagto .rot{margin:0 0 4px!important}
+.pagto .v{font-family:var(--head);font-size:1.7rem;line-height:1.1}
+.pagto .d{color:var(--muted);font-size:.82rem;margin-top:6px}
+.cor{display:flex;gap:14px;align-items:center;border:1px solid var(--accent);padding:12px 14px;background:var(--bg2)}
+.cor .amostra{flex:0 0 44px;height:44px;background:#050505;border:1px solid #333;position:relative}
+.cor .amostra::after{content:"";position:absolute;inset:14px 9px;-webkit-mask:var(--m-roof) top/100% auto no-repeat;mask:var(--m-roof) top/100% auto no-repeat;background:var(--g3)}
+.cor strong{font-family:var(--head);letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+.cor p{color:var(--muted);font-size:.85rem}
+.tams{display:flex;flex-wrap:wrap;gap:8px}
+.tam{min-width:56px;padding:10px 10px;background:none;border:1px solid var(--line);color:var(--fg);font-family:var(--head);letter-spacing:.12em;font-size:.85rem;cursor:pointer;transition:.2s}
+.tam:hover{border-color:var(--accent)}
+.tam[aria-checked=true]{border-color:var(--accent);background:rgba(201,165,133,.16);color:var(--g4)}
+.tam.off{color:#555;text-decoration:line-through;cursor:not-allowed;border-style:dashed}
+.provador{border:1px solid var(--line);padding:12px 14px;background:var(--bg2)}
+.provador summary{cursor:pointer;color:var(--g4);font-size:.92rem}
+.provador-campos{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.provador label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--muted);flex:1 1 110px}
+.provador input{background:#0d0d0d;border:1px solid var(--line);color:var(--fg);font:inherit;font-size:1rem;padding:9px 10px;width:100%}
+.provador input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.provador .btn{padding:11px 18px;font-size:.72rem}
+.provador-res{margin-top:10px;color:var(--fg);font-size:.92rem;min-height:1.2em}
+.provador-aviso{margin-top:6px;color:#8a8a8a;font-size:.72rem;line-height:1.5}
+.provador-res strong{color:var(--accent);font-family:var(--head);letter-spacing:.1em}
+.prod-botoes{display:grid;gap:10px;margin-top:6px}
+.prod-botoes .btn{text-align:center}
+.comprar[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.reserva-txt{color:var(--muted);font-size:.85rem;text-align:left}
+.prod-detalhes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:64px}
+.prod-detalhes h3,.loja-info h3{font-size:.95rem;letter-spacing:.18em;color:var(--accent);margin-bottom:12px}
+.destaques{list-style:none;display:grid;gap:10px}
+.destaques li{color:var(--muted);font-size:.95rem;padding-left:18px;position:relative}
+.destaques li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.destaques strong{color:var(--fg);font-weight:500}
+.tabela-tam{overflow-x:auto}
+.tabela-tam table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tabela-tam th,.tabela-tam td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tabela-tam thead th{font-family:var(--head);font-weight:500;letter-spacing:.15em;text-transform:uppercase;font-size:.7rem;color:var(--accent)}
+.tabela-tam tbody th{font-family:var(--head);font-weight:500;letter-spacing:.08em}
+.tabela-tam td{color:var(--muted)}
+.tabela-tam tr.sel th,.tabela-tam tr.sel td{color:var(--g4);background:rgba(201,165,133,.1)}
+.fonte{color:#777;font-size:.8rem;margin-top:10px}
+.loja-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.loja-info p{color:var(--muted);font-size:.93rem}
+@media (max-width:900px){.prod,.prod-detalhes{grid-template-columns:1fr;gap:36px}.prod-galeria{position:static}.loja-info{grid-template-columns:1fr;gap:22px}}
+@media (max-width:420px){.pagto{grid-template-columns:1fr}}
 
 /* PLANOS */
 .plano{border:1px solid var(--line);padding:44px 34px;display:flex;flex-direction:column;transition:.3s}
@@ -405,7 +503,7 @@ const CONFIG = {
   },
 
   // Liga/desliga seções inteiras
-  secoes: { sobre:true, programas:true, professores:true, origens:true, competicao:true, horarios:true, planos:true, cta:true, contato:true },
+  secoes: { sobre:true, programas:true, professores:true, origens:true, competicao:true, horarios:true, planos:true, loja:false, cta:true, contato:true },
 
   sobre: {
     foto: "img/sobre.jpg",
@@ -532,6 +630,51 @@ const CONFIG = {
     { nome: "Mensal",      preco: "000", periodo: "/mês", itens: ["Acesso a aulas 2x por semana, às aulas de sua escolha, ou acesso livre às aulas de sua escolha", "Gi e No-Gi", "Open Mat"], destaque: false },
   ],
 
+  // LOJA (protótipo, desligada em secoes.loja). Kimono Dojo Barreto colab Future.
+  // Pagamento: links do Asaas por tamanho (pix = à vista; cartao = 2x com juros). Vazio = "em breve".
+  // esgotado: true = tamanho indisponível. Tabela de peso e altura: Future.
+  loja: {
+    kicker: "Primeiro kimono oficial",
+    titulo: "Dojo Barreto colab Future",
+    texto: [
+      "O primeiro kimono do Dojo Barreto chega em parceria com a Future. Na cor Preta, com a nossa marca estampada na manga, nas costas e na calça.",
+      "Nosso kimono leva para o tatame o nosso DNA, representa a linhagem que forma nossos professores e o padrão de uma equipe que já subiu ao pódio dos maiores campeonatos do mundo. Agora, é a sua vez de vestir essa história.",
+    ],
+    precoDe: "690", preco: "600", desconto: "13% OFF",
+    // cartão: mesmo total em qualquer opção (à vista, 2x ou 3x), com juros já embutidos
+    cartao: { total: "620", maxParcelas: 3, parcelas: [["2x", "310,00"], ["3x", "206,67"]] },
+    cor: { nome: "Preto" },
+    fotos: [
+      { src: "img/loja-modelo-frente.jpg", w: 1000, h: 1300, alt: "Kimono Dojo Barreto colab Future preto, vestido em manequim invisível, de frente", legenda: "Vestido · frente" },
+      { src: "img/loja-modelo-costas.jpg", w: 1000, h: 1300, alt: "Kimono Dojo Barreto colab Future preto, vestido em manequim invisível, de costas, com Dojo Barreto bordado em dourado", legenda: "Vestido · costas" },
+      { src: "img/loja-kimono.jpg", w: 1010, h: 867, alt: "Desenho técnico do kimono preto: casaco e calça, de frente e de costas", legenda: "Casaco e calça" },
+      { src: "img/loja-manga.jpg", w: 298, h: 310, alt: "Detalhe do bordado dourado do telhado na manga", legenda: "Manga · 8 cm, diagonal" },
+      { src: "img/loja-costas.jpg", w: 430, h: 310, alt: "Detalhe do bordado dourado Dojo Barreto nas costas", legenda: "Costas · 28 cm, centralizada" },
+      { src: "img/loja-calca.jpg", w: 299, h: 310, alt: "Detalhe do bordado dourado do telhado na calça", legenda: "Calça · 8 cm, centralizada" },
+    ],
+    destaques: [
+      ["Fabricação Future", "kimono de marca especializada em Jiu-Jitsu, não um genérico com etiqueta trocada."],
+      ["Conjunto completo", "casaco e calça, com reforço nos pontos de tensão."],
+      ["Aprovado para competição", "dentro das regras da federação."],
+      ["Para durar", "lave em água fria, do avesso, sem amaciante e sem secadora."],
+      ["Faixa não inclusa", ""],
+    ],
+    tamanhos: [
+      { t: "A0",  peso: [49, 63],   altura: [152, 162], pix: "", cartao: "", esgotado: false },
+      { t: "A1",  peso: [63, 74],   altura: [162, 172], pix: "", cartao: "", esgotado: false },
+      { t: "A1L", peso: [63, 74],   altura: [167, 180], pix: "", cartao: "", esgotado: false },
+      { t: "A2",  peso: [74, 88],   altura: [172, 182], pix: "", cartao: "", esgotado: false },
+      { t: "A2L", peso: [74, 88],   altura: [177, 187], pix: "", cartao: "", esgotado: false },
+      { t: "A3",  peso: [88, 102],  altura: [180, 190], pix: "", cartao: "", esgotado: false },
+      { t: "A3L", peso: [88, 102],  altura: [185, 195], pix: "", cartao: "", esgotado: false },
+      { t: "A4",  peso: [102, 113], altura: [187, 195], pix: "", cartao: "", esgotado: false },
+    ],
+    reserva: "Escolha o tamanho e garanta o preço de lançamento. A condição vale até a chegada do primeiro lote.",
+    retirada: "Retirada em mãos com os Professores, após a confirmação do pagamento. Leve um documento com foto.",
+    trocas: "Os kimonos serão produzidos sob demanda, confira e confirme seu tamanho através da tabela de medidas da Future.",
+    pagamento: "Você conclui a compra num ambiente de pagamento seguro. O Dojo Barreto não recebe nem guarda dados do seu cartão. Os pagamentos podem ser através de: PIX ou cartão de crédito à vista, em 2x ou em 3x, com juros.",
+  },
+
   // Depoimentos: removidos na versão 1. Versão 2: exibir avaliações do Google (ver PROXIMOS-PASSOS.md).
 
   cta: {
@@ -557,6 +700,10 @@ const CONFIG = {
     goatcounter: "dojobarretosite",
     dominio: "www.dojobarreto.com.br",
   },
+
+  // Natal: lua dourada e Papai Noel passando com trenó e renas no topo, com rastro de brilho; neve no lugar da poeira dourada.
+  // colorido: true = roupa vermelha, renas marrons e Rudolph; false = silhueta preta com contorno dourado.
+  natal: { ativo: true, colorido: true },
 
   // Caixa de boas-vindas (aparece uma vez por visitante). ativo: false para desligar.
   boasVindas: {
@@ -600,13 +747,62 @@ const img = (src, label = "Adicionar foto", alt = "") => src
 const head = (k, t, lead="") => `<div class="rv"><p class="kicker">${k}</p><h2>${t}</h2>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
 
 const S = {};
+// Papai Noel com trenó e renas (só desenho; oculto de leitores de tela). colorido: false = silhueta preta.
+S.natal = () => {
+  const rena = (x, y, nariz) => `<g transform="translate(${x} ${y})">
+    <g class="pa"><path class="perna" d="M13,3 L21,9 L17,17"/><path class="perna" d="M9,4 L16,11 L12,18"/></g>
+    <g class="pa b"><path class="perna" d="M-16,3 L-21,11 L-29,17"/><path class="perna" d="M-12,4 L-16,12 L-23,19"/></g>
+    <path class="rena" d="M-22,-2 C-24,-10 -14,-14 -2,-13 C8,-12 15,-13 19,-9 C23,-5 22,3 14,6 C4,8 -10,8 -18,5 C-21,4 -22,1 -22,-2 Z"/>
+    <path class="rena" d="M12,-8 C15,-16 19,-24 25,-29 L32,-25 C28,-18 24,-10 21,-4 Z"/>
+    <path class="rena" d="M23,-30 C27,-35 34,-34 38,-31 L44,-27 C46,-25 45,-22 42,-22 L33,-23 C28,-23 24,-25 23,-30 Z"/>
+    <path class="rena" d="M27,-31 L20,-35 L28,-33 Z"/>
+    <path class="cauda" d="M-21,-6 C-26,-10 -29,-6 -25,-3 Z"/>
+    <path class="ch" d="M28,-32 C27,-40 22,-45 16,-47 M25,-40 C22,-41 19,-41 16,-39 M23,-44 C24,-48 23,-51 20,-53 M31,-32 C33,-40 37,-44 42,-46 M34,-39 C37,-39 39,-37 40,-34 M37,-43 C39,-47 39,-50 38,-52"/>
+    <path class="ouro" fill="none" stroke-width="2.4" d="M15,-14 C18,-12 21,-10 23,-7"/>
+    <circle class="sino" cx="22" cy="-6" r="2.2"/>
+    <circle class="olho" cx="35" cy="-29" r="1"/>
+    ${nariz ? `<circle class="aura" cx="44" cy="-25" r="6.5"/><circle class="rudolph" cx="44" cy="-25" r="2.8"/>` : `<circle class="focinho" cx="44" cy="-25" r="1.6"/>`}
+  </g>`;
+  const renas = [[205, 80], [300, 72], [395, 80], [490, 72]];
+  return `<div class="natal${C.natal.colorido ? " colorido" : ""}" aria-hidden="true"><div class="lua"></div><div class="treno"><svg viewBox="0 0 560 132" fill="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <defs><linearGradient id="natalRastro" x1="0" x2="1"><stop offset="0" stop-color="#c9a585" stop-opacity="0"/><stop offset=".65" stop-color="#e9cfa8" stop-opacity=".22"/><stop offset="1" stop-color="#fff3e0" stop-opacity=".7"/></linearGradient></defs>
+    <path class="rastro" fill="url(#natalRastro)" d="M-220,129 C-120,128 -40,125 22,124 L22,129 C-40,130 -120,131 -220,129 Z"/>
+    <circle class="emissor" cx="22" cy="126" r="1" fill="none"/>
+    <path class="ouro" fill="none" stroke-width="1.4" d="M120,66 C170,66 200,70 225,70 L320,62 L415,70 L510,62 M150,86 L190,82 L198,84 M222,82 L285,76 L293,78 M317,76 L380,82 L388,84 M412,82 L475,76 L483,78"/>
+    ${renas.map(([x, y], i) => rena(x, y, i === renas.length - 1)).join("")}
+    <g transform="translate(0 12)">
+      <path class="saco" d="M20,64 C10,46 22,26 42,26 C62,26 72,44 64,64 Z"/>
+      <path class="ouro" fill="none" stroke-width="2" d="M36,28 C40,22 46,22 48,27"/>
+      <rect class="presente" x="50" y="42" width="15" height="15" rx="1.5" transform="rotate(-8 57 49)"/>
+      <path class="ouro" fill="none" stroke-width="2" d="M57,41 L59,57 M50,49 L65,47" transform="rotate(-8 57 49)"/>
+      <path class="roupa" d="M62,72 C58,52 66,36 84,34 C98,33 106,44 106,58 L106,72 Z"/>
+      <circle class="pele" cx="93" cy="25" r="9.5"/>
+      <circle class="bochecha" cx="96.5" cy="28.5" r="2.1"/>
+      <path class="branco" d="M85,26 C84,37 88,48 97,51 C104,50 108,44 108,36 C107,31 105,28 102,29 C99,31 94,31 90,29 C88,28 86,27 85,26 Z"/>
+      <path class="branco" d="M97,30 C100,28 104,28 107,30 C105,33 101,33 97,30 Z"/>
+      <circle class="nariz" cx="103.2" cy="27.2" r="1.9"/>
+      <path class="olho-t" fill="none" stroke-width="1.6" d="M97.5,24.6 C98.5,23.4 100.3,23.4 101.2,24.6"/>
+      <path class="roupa" d="M83,20 C83,9 91,3 99,6 C103,8 105,12 106,18 Z"/>
+      <path class="roupa" d="M92,7 C84,0 73,2 64,11 L68,14 C75,9 83,8 93,13 Z"/>
+      <circle class="branco" cx="64" cy="13" r="4.8"/>
+      <path class="branco" d="M80,20 C89,16 99,15 108,17 L108,23 C99,21 89,22 80,26 Z"/>
+      <path class="caixa" d="M10,40 C16,38 22,42 24,50 L30,70 L116,70 C124,70 130,64 134,58 C138,52 147,51 150,57 C153,65 147,74 141,82 C133,92 122,98 110,98 L36,98 C26,98 20,92 18,84 L7,50 C5,44 6,41 10,40 Z"/>
+      <path class="ouro" fill="none" stroke-width="2" d="M38,84 C62,78 92,78 120,86 M14,46 C18,44 22,48 19,52 M142,60 C144,58 147,60 145,63"/>
+      <path class="ouro" fill="none" stroke-width="3" d="M46,98 L44,112 M112,98 L114,112 M20,112 L134,112 C150,112 158,104 156,94 C154,88 148,88 146,92"/>
+      <path class="roupa-t" fill="none" stroke-width="8" d="M92,44 C100,50 108,52 116,52"/>
+      <path class="branco-t" fill="none" stroke-width="4" d="M113,48 L113,56"/>
+      <circle class="luva" cx="119" cy="52" r="4.4"/>
+    </g>
+  </svg></div></div>`;
+};
+
 S.hero = () => `
 <section class="hero" id="topo">
   <div class="bg">${C.hero.video
     ? `<video class="media" autoplay muted loop playsinline ${C.hero.foto ? `poster="${esc(C.hero.foto)}"` : ""} src="${esc(C.hero.video)}"></video>`
     : C.hero.foto ? img(C.hero.foto) : ""}</div>
   <div class="ov"></div>
-  <div class="sky"><canvas id="dust"></canvas></div>
+  <div class="sky"><canvas id="dust"></canvas>${C.natal && C.natal.ativo ? S.natal() : ""}</div>
   <div class="in">
     ${C.hero.logoDourada ? `
     <div class="crest" id="crest" aria-hidden="true">
@@ -730,6 +926,84 @@ function showDia(d){
     : `<p class="aula-vazia">${esc(C.horariosAviso || C.emBreve)}</p>`;
 }
 
+S.loja = () => {
+  const L = C.loja, f0 = L.fotos[0];
+  const faixa = ([a, b]) => `${a}–${b}`;
+  return `
+<section id="loja"><div class="wrap">
+  <div class="rv"><p class="kicker">Loja · ${esc(L.kicker)}</p><h2>${esc(L.titulo)}</h2></div>
+  <div class="prod">
+    <div class="prod-galeria rv">
+      <button type="button" class="zoom prod-foto" aria-label="Ampliar imagem do kimono"><img class="media" id="prodFoto" src="${esc(f0.src)}" alt="${esc(f0.alt)}" width="${f0.w}" height="${f0.h}" loading="lazy"><span class="zoom-ico" aria-hidden="true">⤢</span></button>
+      <p class="prod-legenda" id="prodLegenda">${esc(f0.legenda)}</p>
+      <div class="prod-miniaturas">${L.fotos.map((f, i) => `
+        <button type="button" class="mini-foto${i ? "" : " on"}" data-i="${i}" aria-label="Ver ${esc(f.legenda)}" aria-pressed="${i ? "false" : "true"}"><img src="${esc(f.src)}" alt="" loading="lazy"></button>`).join("")}
+      </div>
+    </div>
+
+    <div class="prod-compra rv">
+      ${L.texto.map(t => `<p class="lead">${esc(t)}</p>`).join("")}
+      <div class="prod-preco">
+        <span class="desconto">${esc(L.desconto)}</span>
+        <p class="kicker">Preço de lançamento</p>
+        <p class="valores"><s>R$ ${esc(L.precoDe)}</s><strong>R$ ${esc(L.preco)}</strong></p>
+        <p class="formas">à vista no Pix · ou até ${L.cartao.maxParcelas}x no cartão (R$ ${esc(L.cartao.total)})</p>
+      </div>
+      <div class="pagto">
+        <div><p class="rot">Pix à vista</p><p class="v">R$ ${esc(L.preco)}</p><p class="d">Pagamento único. Melhor preço e reserva na hora.</p></div>
+        <div><p class="rot">Cartão até ${L.cartao.maxParcelas}x</p><p class="v">R$ ${esc(L.cartao.total)}</p><p class="d">À vista, ${L.cartao.parcelas.map(([n, v]) => `${n} de R$ ${esc(v)}`).join(" ou ")}, com juros. A reserva é garantida da mesma forma.</p></div>
+      </div>
+
+      <p class="rot">Cor</p>
+      <div class="cor"><span class="amostra" aria-hidden="true"></span><strong>${esc(L.cor.nome)}</strong></div>
+
+      <p class="rot" id="rotTam">Tamanho</p>
+      <div class="tams" role="radiogroup" aria-labelledby="rotTam">${L.tamanhos.map(t => `
+        <button type="button" role="radio" aria-checked="false" class="tam${t.esgotado ? " off" : ""}" data-t="${esc(t.t)}" ${t.esgotado ? `aria-disabled="true" title="Esgotado"` : ""}>${esc(t.t)}</button>`).join("")}
+      </div>
+
+      <details class="provador">
+        <summary>Não sabe o seu tamanho? Use o Provador Virtual</summary>
+        <div class="provador-campos">
+          <label for="provAltura">Altura (cm)<input id="provAltura" type="number" inputmode="numeric" min="120" max="220" placeholder="175"></label>
+          <label for="provPeso">Peso (kg)<input id="provPeso" type="number" inputmode="numeric" min="30" max="160" placeholder="78"></label>
+          <button type="button" class="btn" id="provOk">Ver tamanho</button>
+        </div>
+        <p class="provador-res" id="provRes" aria-live="polite"></p>
+        <p class="provador-aviso">O Provador Virtual faz uma estimativa a partir da tabela de medidas da Future e pode não condizer com a realidade. Confira as medidas antes de reservar.</p>
+      </details>
+
+      <div class="prod-botoes">
+        <a class="btn solid comprar" id="comprarPix" role="link" aria-disabled="true">Escolha um tamanho</a>
+        <a class="btn comprar" id="comprarCartao" role="link" aria-disabled="true" hidden>Reservar no cartão</a>
+      </div>
+      <p class="reserva-txt">${esc(L.reserva)}</p>
+    </div>
+  </div>
+
+  <div class="prod-detalhes">
+    <div class="rv">
+      <h3>O conjunto</h3>
+      <ul class="destaques">${L.destaques.map(([a, b]) => `<li><strong>${esc(a)}</strong>${b ? ` · ${esc(b)}` : ""}</li>`).join("")}</ul>
+    </div>
+    <div class="rv">
+      <h3>Tabela de tamanhos</h3>
+      <div class="tabela-tam"><table>
+        <thead><tr><th scope="col">Tamanho</th><th scope="col">Altura (cm)</th><th scope="col">Peso (kg)</th></tr></thead>
+        <tbody>${L.tamanhos.map(t => `<tr data-t="${esc(t.t)}"><th scope="row">${esc(t.t)}</th><td>${faixa(t.altura)}</td><td>${faixa(t.peso)}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="fonte">Tabela de medidas Future. As versões L são para quem é mais alto no mesmo peso.</p>
+    </div>
+  </div>
+
+  <div class="loja-info rv">
+    <div><h3>Entrega</h3><p>${esc(L.retirada)}</p></div>
+    <div><h3>Trocas</h3><p>${L.trocas ? esc(L.trocas) : `<span class="soon-txt">Política de trocas disponível em breve.</span>`}</p></div>
+    <div><h3>Pagamento</h3><p>${esc(L.pagamento)}</p></div>
+  </div>
+</div></section>`;
+};
+
 S.planos = () => !C.planosAtivos ? `
 <section id="planos"><div class="wrap">
   <div class="soon rv">
@@ -787,7 +1061,7 @@ S.contato = () => `
   </div>
 </div></section>`;
 
-const NAV = [["sobre","Sobre"],["programas","Turmas"],["professores","Professores"],["horarios","Horários"],["planos","Planos"],["contato","Contato"]];
+const NAV = [["sobre","Sobre"],["programas","Turmas"],["professores","Professores"],["horarios","Horários"],["planos","Planos"],["loja","Loja"],["contato","Contato"]];
 
 // Monta a página
 document.getElementById("app").innerHTML = S.hero() +
@@ -999,6 +1273,58 @@ for (const id of Object.values(CARROSSEIS)) iniciarCarrossel(id);
   addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) close(); });
 })();
 
+// Loja: galeria, provador de tamanho e reserva (links do Asaas por tamanho)
+(() => {
+  if (!C.secoes.loja) return;
+  const L = C.loja, sec = document.getElementById("loja");
+  if (!sec) return;
+  // galeria
+  const foto = document.getElementById("prodFoto"), legenda = document.getElementById("prodLegenda");
+  sec.querySelectorAll(".mini-foto").forEach(b => b.addEventListener("click", () => {
+    const f = L.fotos[+b.dataset.i];
+    foto.src = f.src; foto.alt = f.alt; foto.width = f.w; foto.height = f.h; legenda.textContent = f.legenda;
+    sec.querySelectorAll(".mini-foto").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+  }));
+  // tamanhos e botões de reserva
+  const pix = document.getElementById("comprarPix"), cartao = document.getElementById("comprarCartao");
+  const liga = (a, txt, href) => {
+    a.textContent = txt;
+    const url = href ? safeUrl(href) : "";
+    if (url && url !== "#") { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.removeAttribute("aria-disabled"); a.removeAttribute("role"); }
+    else { a.removeAttribute("href"); a.removeAttribute("target"); a.setAttribute("role", "link"); a.setAttribute("aria-disabled", "true"); }
+  };
+  const escolhe = t => {
+    const T = L.tamanhos.find(x => x.t === t);
+    if (!T || T.esgotado) return false;
+    sec.querySelectorAll(".tam").forEach(x => x.setAttribute("aria-checked", String(x.dataset.t === t)));
+    sec.querySelectorAll(".tabela-tam tbody tr").forEach(r => r.classList.toggle("sel", r.dataset.t === t));
+    liga(pix, T.pix ? `Reservar ${t} no Pix · R$ ${L.preco}` : `${t} no Pix: em breve`, T.pix);
+    liga(cartao, T.cartao ? `Reservar ${t} no cartão · até ${L.cartao.maxParcelas}x` : `${t} no cartão: em breve`, T.cartao);
+    cartao.hidden = false;
+    return true;
+  };
+  sec.querySelectorAll(".tam").forEach(b => b.addEventListener("click", () => escolhe(b.dataset.t)));
+  [pix, cartao].forEach(a => a.addEventListener("click", e => { if (a.getAttribute("aria-disabled") === "true") e.preventDefault(); }));
+  // Provador Virtual: sugere o tamanho pela tabela (nada é enviado; o cálculo é feito no navegador)
+  const res = document.getElementById("provRes");
+  const dist = (v, [a, b]) => v < a ? a - v : v > b ? v - b : 0;
+  const sugere = (alt, peso) => {
+    const notas = L.tamanhos.filter(t => !t.esgotado).map(t => ({ t, d: dist(alt, t.altura) * 1.2 + dist(peso, t.peso) }));
+    notas.sort((a, b) => a.d - b.d || (alt - (a.t.altura[0] + a.t.altura[1]) / 2) ** 2 - (alt - (b.t.altura[0] + b.t.altura[1]) / 2) ** 2);
+    return notas[0];
+  };
+  document.getElementById("provOk").addEventListener("click", () => {
+    const alt = +document.getElementById("provAltura").value, peso = +document.getElementById("provPeso").value;
+    if (!(alt >= 120 && alt <= 220 && peso >= 30 && peso <= 160)) { res.textContent = "Informe altura entre 120 e 220 cm e peso entre 30 e 160 kg."; return; }
+    const s = sugere(alt, peso);
+    if (!s) { res.textContent = "Nenhum tamanho disponível no momento."; return; }
+    escolhe(s.t.t);
+    res.innerHTML = s.d === 0
+      ? `Sugestão: <strong>${esc(s.t.t)}</strong>. Já deixamos selecionado.`
+      : `O mais próximo é <strong>${esc(s.t.t)}</strong>. Se puder, prove na academia antes de reservar.`;
+  });
+})();
+
 // Menu mobile
 const menu = document.getElementById("menu");
 const burger = document.getElementById("burger");
@@ -1026,12 +1352,14 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
   // poeira dourada flutuando na luz
   const cv = document.getElementById("dust"), ctx = cv.getContext("2d");
   let W, H, dpr, motes = [];
+  const neve = !!(C.natal && C.natal.ativo), emis = document.querySelector(".natal .emissor");
+  let faiscas = [];
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    motes = Array.from({ length: Math.round(Math.min(90, W / 14)) }, () => ({
-      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .3,
-      vx: (Math.random() - .5) * .12, vy: -(Math.random() * .25 + .05), ph: Math.random() * 6.28, sp: Math.random() * .02 + .005 }));
+    motes = Array.from({ length: Math.round(Math.min(neve ? 140 : 90, W / (neve ? 9 : 14))) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * (neve ? 2 : 1.6) + .3,
+      vx: (Math.random() - .5) * (neve ? .4 : .12), vy: neve ? Math.random() * .6 + .25 : -(Math.random() * .25 + .05), ph: Math.random() * 6.28, sp: Math.random() * .02 + .005 }));
   };
   size(); addEventListener("resize", size);
 
@@ -1051,12 +1379,27 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
     for (const m of motes) {
       m.x += m.vx; m.y += m.vy; m.ph += m.sp;
       if (m.y < -5) { m.y = H + 5; m.x = Math.random() * W; }
+      if (m.y > H + 5) { m.y = -5; m.x = Math.random() * W; }
+      if (neve) m.x += Math.sin(m.ph) * .25;
       if (m.x < -5) m.x = W + 5; if (m.x > W + 5) m.x = -5;
       const d = Math.hypot(m.x - sx, m.y - sy), near = Math.max(0, 1 - d / (Math.max(W, H) * .55));
-      const al = (.15 + .85 * near) * (.45 + .55 * Math.sin(m.ph));
+      const al = neve ? .35 + .4 * near + .2 * Math.sin(m.ph) : (.15 + .85 * near) * (.45 + .55 * Math.sin(m.ph));
       if (al <= 0) continue;
-      ctx.beginPath(); ctx.arc(m.x, m.y, m.r * (1 + near), 0, 6.283);
-      ctx.fillStyle = `rgba(240,214,182,${al.toFixed(3)})`; ctx.fill();
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r * (neve ? .8 : 1 + near), 0, 6.283);
+      ctx.fillStyle = neve ? `rgba(255,255,255,${al.toFixed(3)})` : `rgba(240,214,182,${al.toFixed(3)})`; ctx.fill();
+    }
+    // pó de estrela saindo dos patins do trenó: nasce fino, cai devagar e se apaga
+    if (emis) {
+      const e = emis.getBoundingClientRect(), ex = e.left - hr.left, ey = e.top - hr.top;
+      if (ex > -30 && ex < W + 30) for (let i = 0; i < 3; i++)
+        faiscas.push({ x: ex + Math.random() * 8, y: ey + (Math.random() - .5) * 5, vx: -(Math.random() * .5 + .1), vy: Math.random() * .3 + .04, v: 1, r: Math.random() * 1.5 + .4, ph: Math.random() * 6.28 });
+      for (const f of faiscas) {
+        f.x += f.vx; f.y += f.vy; f.v -= .009; f.ph += .3;
+        const a = f.v * f.v * (.65 + .35 * Math.sin(f.ph));
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (.5 + f.v * .7), 0, 6.283);
+        ctx.fillStyle = `rgba(255,236,204,${a.toFixed(3)})`; ctx.fill();
+      }
+      faiscas = faiscas.filter(f => f.v > 0);
     }
   };
   if (!calm) requestAnimationFrame(frame);
