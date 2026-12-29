@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dojobarretosite.goatcounter.com; media-src 'self'; connect-src https://dojobarretosite.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-kcz1VvXFR45qQSavamlCUESU1H3p1ecTVNWubz5G3Js=' 'sha256-ZgBqeGd9Sw/5z3DaaV60iQQtmOZ1PvMkC4dD0P8Wkdo='; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dojobarretosite.goatcounter.com; media-src 'self'; connect-src https://dojobarretosite.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-ZgBqeGd9Sw/5z3DaaV60iQQtmOZ1PvMkC4dD0P8Wkdo=' 'sha256-9LgErtcEfKtXGQOhfmuC/5g+GI9D/ga0Iipt2PAXdg8='; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="antiFrame">html{display:none!important}</style>
 <script>if (window.self === window.top) { document.getElementById("antiFrame").remove(); } else { window.top.location = window.self.location.href; }</script>
@@ -128,6 +128,24 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 .rk-pop .acts{justify-content:flex-start;margin-top:24px}
 .rk-pop .bv-x{z-index:1;background:rgba(10,10,10,.6)}
 @media (max-width:700px){.bv-box.rk-pop{grid-template-columns:1fr}.rk-pop .rk-img img{width:auto;max-width:100%;height:34svh}.rk-pop .rk-corpo{padding:22px 20px 24px}.rk-pop h2{font-size:1.5rem}.rk-pop .rk-selo{margin:14px 0 4px;padding:14px 16px}.rk-pop .acts{margin-top:18px}}
+
+/* ===== NEWS ===== */
+.nw-grid{display:grid;gap:24px;margin-top:clamp(28px,4vw,44px)}
+.nw-card{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);border:1px solid var(--line);background:var(--bg2);overflow:hidden;transition:border-color .4s}
+.nw-card:hover{border-color:rgba(201,165,133,.6)}
+.nw-foto{position:relative;min-height:300px;overflow:hidden}
+.nw-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.nw-card:hover .nw-foto img{transform:scale(1.04)}
+.nw-tag{position:absolute;left:16px;top:16px;background:linear-gradient(105deg,var(--g2),var(--g4) 55%,var(--g3));color:#1b130d;font-family:var(--head);font-weight:600;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:7px 12px}
+.nw-corpo{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.nw-data{color:var(--accent);font-family:var(--head);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem}
+.nw-corpo h3{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.15}
+.nw-corpo p:not(.nw-data){color:var(--muted)}
+.nw-corpo .btn{align-self:flex-start;margin-top:8px}
+@media (max-width:760px){.nw-card{grid-template-columns:1fr}.nw-foto{min-height:0;aspect-ratio:4/3}}
+
+/* ===== RÉVEILLON: fogos de artifício (CONFIG.reveillon) ===== */
+#fogos{position:absolute;inset:0;width:100%;height:100%}
 
 /* ===== LOGO DOURADA — nascer do sol atrás do telhado ===== */
 .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -537,7 +555,7 @@ const CONFIG = {
   },
 
   // Liga/desliga seções inteiras
-  secoes: { sobre:true, programas:true, professores:true, ranking:true, origens:true, competicao:true, horarios:true, planos:true, loja:false, cta:true, contato:true },
+  secoes: { sobre:true, programas:true, professores:true, news:true, ranking:true, origens:true, competicao:true, horarios:true, planos:true, loja:false, cta:true, contato:true },
 
   sobre: {
     foto: "img/sobre.jpg",
@@ -735,14 +753,38 @@ const CONFIG = {
     dominio: "www.dojobarreto.com.br",
   },
 
+  // VERSÃO ANTIGA (Natal 2026), guardada para o próximo ano. Para voltar: natal.ativo = true e reveillon.ativo = false.
   // Natal: lua dourada e Papai Noel passando com trenó e renas no topo, com rastro de brilho; neve no lugar da poeira dourada.
   // colorido: true = roupa vermelha, renas marrons e Rudolph; false = silhueta preta com contorno dourado.
-  natal: { ativo: true, colorido: true },
+  natal: { ativo: false, colorido: true },
+
+  // Réveillon: fogos de artifício de várias cores estourando no topo (no lugar do Papai Noel).
+  // cores: paleta dos fogos (deixe [] para a paleta padrão).
+  reveillon: { ativo: true, cores: [] },
 
   // RANKING (protótipo, desligado em secoes.ranking): conquista da Andressa no ranking oficial FloGrappling.
   // popup: true = mostra a arte numa janela a cada visita até a data popupAte (inclusive); depois some sozinha.
   // Fechada, não volta na mesma visita. Enquanto aparece, a caixa de boas-vindas fica para depois.
   // top: [posição, atleta, equipe, destacar]. atualizacao: data da atualização do ranking (dd/mm/aaaa).
+  // NEWS: notícias do Dojo, da mais recente para a mais antiga. link: "#ranking" leva à matéria completa no site
+  // (ou um endereço https:// para matéria externa). tag: etiqueta sobre a foto. foco: parte da foto que aparece no card.
+  news: {
+    kicker: "Novidades",
+    titulo: "News",
+    texto: "Conquistas, eventos e novidades da nossa equipe.",
+    itens: [
+      {
+        data: "17/12/2026",
+        tag: "Ranking mundial",
+        titulo: "Andressa Guirau é Top 4 do mundo e nº 1 de Brasília",
+        resumo: "A professora Andressa Guirau é a 4ª colocada do ranking oficial da FloGrappling no peso pluma feminino de kimono (Gi) e a melhor colocação de Brasília entre homens e mulheres na faixa-preta adulto.",
+        foto: { src: "img/ranking-andressa.jpg", w: 1080, h: 1350, alt: "Andressa Guirau comemora de kimono azul, com o dedo para o alto", foco: "80% 18%" },
+        link: "#ranking",
+        botao: "Ler a notícia",
+      },
+    ],
+  },
+
   ranking: {
     popup: true,
     popupAte: "24/12/2026",
@@ -886,13 +928,34 @@ S.ranking = () => {
 </div></section>`;
 };
 
+// News: cards de notícias
+const linkNews = u => /^#[\w-]+$/.test(u || "") ? u : safeUrl(u);
+S.news = () => {
+  const N = C.news;
+  return `
+<section id="news"><div class="wrap">
+  ${head(esc(N.kicker), esc(N.titulo), esc(N.texto))}
+  <div class="nw-grid">${N.itens.map(n => `
+    <article class="nw-card rv">
+      <div class="nw-foto"><img src="${esc(n.foto.src)}" alt="${esc(n.foto.alt)}" width="${n.foto.w}" height="${n.foto.h}" loading="lazy" style="object-position:${esc(n.foto.foco || "50% 50%")}">${n.tag ? `<span class="nw-tag">${esc(n.tag)}</span>` : ""}</div>
+      <div class="nw-corpo">
+        <p class="nw-data"><time datetime="${dataISO(n.data)}">${esc(n.data)}</time></p>
+        <h3>${esc(n.titulo)}</h3>
+        <p>${esc(n.resumo)}</p>
+        ${n.link ? `<a class="btn" href="${esc(linkNews(n.link))}"${/^https?:/.test(n.link) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(n.botao || "Ler a notícia")}</a>` : ""}
+      </div>
+    </article>`).join("")}
+  </div>
+</div></section>`;
+};
+
 S.hero = () => `
 <section class="hero" id="topo">
   <div class="bg">${C.hero.video
     ? `<video class="media" autoplay muted loop playsinline ${C.hero.foto ? `poster="${esc(C.hero.foto)}"` : ""} src="${esc(C.hero.video)}"></video>`
     : C.hero.foto ? img(C.hero.foto) : ""}</div>
   <div class="ov"></div>
-  <div class="sky"><canvas id="dust"></canvas>${C.natal && C.natal.ativo ? S.natal() : ""}</div>
+  <div class="sky"><canvas id="dust"></canvas>${C.reveillon && C.reveillon.ativo ? `<canvas id="fogos" aria-hidden="true"></canvas>` : ""}${C.natal && C.natal.ativo ? S.natal() : ""}</div>
   <div class="in">
     ${C.hero.logoDourada ? `
     <div class="crest" id="crest" aria-hidden="true">
@@ -1151,7 +1214,7 @@ S.contato = () => `
   </div>
 </div></section>`;
 
-const NAV = [["sobre","Sobre"],["programas","Turmas"],["professores","Professores"],["ranking","Ranking"],["horarios","Horários"],["planos","Planos"],["loja","Loja"],["contato","Contato"]];
+const NAV = [["sobre","Sobre"],["programas","Turmas"],["professores","Professores"],["news","News"],["horarios","Horários"],["planos","Planos"],["loja","Loja"],["contato","Contato"]];
 
 // Monta a página
 document.getElementById("app").innerHTML = S.hero() +
@@ -1545,6 +1608,93 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
     }
   };
   if (!calm) requestAnimationFrame(frame);
+})();
+
+// ===== Réveillon: fogos de várias cores estourando no topo =====
+(() => {
+  const cv = document.getElementById("fogos");
+  if (!cv) return;
+  const hero = document.getElementById("topo"), ctx = cv.getContext("2d");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PADRAO = ["#f3d29b", "#ff4d5e", "#ff5fd2", "#4fb3ff", "#5ef2e5", "#6dff8a", "#b47cff", "#fff6e8", "#ffb347"];
+  const hex = h => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h || ""); return m ? m.slice(1).map(x => parseInt(x, 16)) : null; };
+  const CORES = ((C.reveillon.cores || []).map(hex).filter(Boolean).length ? C.reveillon.cores : PADRAO).map(hex).filter(Boolean);
+  const cor = () => CORES[Math.floor(Math.random() * CORES.length)];
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, a).toFixed(3)})`;
+  const acaso = (a, b) => a + Math.random() * (b - a);
+  let W, H, dpr, foguetes = [], fagulhas = [], flashes = [], visivel = true, prox = 0;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (calm) estatico();
+  };
+  const G = .055;
+  const lancar = () => {
+    // no meio da tela estouram acima do telhado da logo, para não cobrir o nome
+    const x = acaso(W * .06, W * .94), estreita = W < 700,
+      alvo = Math.abs(x - W / 2) < W * .22 ? acaso(H * .05, H * .15) : acaso(H * .06, H * (estreita ? .22 : .42)), y = H + 8;
+    foguetes.push({ x, y, px: x, py: y, vx: acaso(-.5, .5), vy: -Math.sqrt(2 * G * (y - alvo)), c: cor() });
+  };
+  const estourar = (x, y, c) => {
+    const tipo = Math.random(), c2 = Math.random() < .35 ? cor() : c;
+    const n = tipo < .2 ? 60 : Math.round(acaso(100, 150));
+    const salgueiro = tipo > .85;
+    for (let i = 0; i < n; i++) {
+      const a = tipo < .2 ? i / n * Math.PI * 2 : Math.random() * Math.PI * 2;
+      const v = (tipo < .2 ? 4.2 : Math.sqrt(Math.random()) * acaso(4.2, 6)) * Math.min(1.25, Math.max(.45, W / 1200));
+      fagulhas.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        vida: 1, dec: salgueiro ? acaso(.005, .008) : acaso(.009, .015), g: salgueiro ? .04 : .028,
+        c: salgueiro ? hex("#f3d29b") : (i % 2 ? c2 : c), pisca: Math.random() < .3, ph: Math.random() * 6.28 });
+    }
+    flashes.push({ x, y, c, vida: 1 });
+  };
+  const frame = now => {
+    requestAnimationFrame(frame);
+    if (!visivel || document.hidden || !W) return;
+    if (now > prox) { lancar(); if (W >= 700 && Math.random() < .35) setTimeout(lancar, 220); prox = now + acaso(450, 1000) * (W < 700 ? 1.8 : 1); }
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (const f of flashes) {
+      const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, W < 700 ? 80 : 140);
+      g.addColorStop(0, rgba(f.c, .5 * f.vida)); g.addColorStop(1, rgba(f.c, 0));
+      ctx.fillStyle = g; ctx.fillRect(f.x - 140, f.y - 140, 280, 280); f.vida -= .06;
+    }
+    flashes = flashes.filter(f => f.vida > 0);
+    for (const r of foguetes) {
+      r.px = r.x; r.py = r.y; r.x += r.vx; r.y += r.vy; r.vy += G;
+      ctx.strokeStyle = rgba([255, 240, 220], .9); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(r.px - r.vx * 4, r.py - r.vy * 4); ctx.lineTo(r.x, r.y); ctx.stroke();
+      if (Math.random() < .6) fagulhas.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: acaso(-.3, .3), vy: acaso(.2, .8), vida: .6, dec: .03, g: .02, c: [255, 210, 150], pisca: false, ph: 0 });
+      if (r.vy >= -.3) { r.fim = true; estourar(r.x, r.y, r.c); }
+    }
+    foguetes = foguetes.filter(r => !r.fim);
+    for (const p of fagulhas) {
+      p.px = p.x; p.py = p.y; p.vx *= .985; p.vy = p.vy * .985 + p.g; p.x += p.vx; p.y += p.vy; p.vida -= p.dec; p.ph += .4;
+      const a = Math.min(1, p.vida * 1.3) * (p.pisca ? .55 + .45 * Math.sin(p.ph) : 1);
+      ctx.strokeStyle = rgba(p.c, a); ctx.lineWidth = 1.6 + p.vida * 1.6;
+      ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.fillStyle = rgba(p.c, a * .22); ctx.beginPath(); ctx.arc(p.x, p.y, 3 + p.vida * 3, 0, 6.283); ctx.fill();
+    }
+    fagulhas = fagulhas.filter(p => p.vida > 0 && p.y < H + 20).slice(-1800);
+    ctx.globalCompositeOperation = "source-over";
+  };
+  // movimento reduzido: três fogos parados no céu
+  function estatico() {
+    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+    [[.18, .26, 0], [.78, .2, 3], [.5, .12, 6]].forEach(([fx, fy, k]) => {
+      const x = W * fx, y = H * fy, c = CORES[k % CORES.length];
+      for (let i = 0; i < 64; i++) {
+        const a = i / 64 * Math.PI * 2;
+        for (let d = 8; d < 70; d += 9) {
+          ctx.fillStyle = rgba(c, 1 - d / 75); ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d + d * d * .004, 1.3, 0, 6.283); ctx.fill();
+        }
+      }
+    });
+    ctx.globalCompositeOperation = "source-over";
+  }
+  size(); addEventListener("resize", size);
+  new IntersectionObserver(([e]) => visivel = e.isIntersecting).observe(hero);
+  if (!calm) { lancar(); setTimeout(lancar, 350); requestAnimationFrame(frame); }
 })();
 
 // Animação de entrada
